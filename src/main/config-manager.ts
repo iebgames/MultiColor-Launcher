@@ -13,7 +13,7 @@ const defaults: AppConfig = {
     { id: 'default-offline', type: 'offline', username: 'Player' }
   ],
   activeAccountId: 'default-offline',
-  groqApiKey: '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',
+  groqApiKey: '',
   groqModel: 'qwen-2.5-72b-preview', // Using qwen-2.5-72b-preview as qwen3.6 27b equivalent
   defaultMemoryMin: 512,
   defaultMemoryMax: 2048,
