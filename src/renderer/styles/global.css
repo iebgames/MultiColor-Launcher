@@ -1,0 +1,197 @@
+@import './themes.css';
+
+/* ─── Reset & Base ──────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root {
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── Minecraft Pixel Font ──────────────────────────────────────────────── */
+@font-face {
+  font-family: 'Monocraft';
+  /* Use system monospace as fallback — Monocraft can be added to assets/fonts/ */
+  src: local('Monocraft'), local('Courier New');
+  font-display: swap;
+}
+
+.mc-font {
+  font-family: 'Monocraft', 'Courier New', monospace;
+  letter-spacing: 0.04em;
+}
+
+/* ─── Scrollbar ─────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+/* ─── Buttons ───────────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 16px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+  font-family: inherit;
+  font-weight: 500;
+  transition: background 0.15s, opacity 0.15s;
+  white-space: nowrap;
+  user-select: none;
+}
+.btn:hover { background: var(--accent-hover); }
+.btn:active { opacity: 0.85; }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.btn-secondary {
+  background: var(--surface2);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.btn-secondary:hover { background: var(--border); }
+
+.btn-danger { background: var(--danger); }
+.btn-danger:hover { background: color-mix(in srgb, var(--danger) 80%, white); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+.btn-ghost:hover { background: var(--surface2); color: var(--text); }
+
+.btn-sm { padding: 4px 10px; font-size: 12px; }
+.btn-icon { padding: 6px; width: 32px; height: 32px; justify-content: center; }
+
+/* ─── Inputs ────────────────────────────────────────────────────────────── */
+.input {
+  width: 100%;
+  padding: 7px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 4px;
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.input:focus { border-color: var(--accent); }
+.input::placeholder { color: var(--text-muted); }
+.input:disabled { opacity: 0.5; cursor: not-allowed; }
+
+select.input {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='%23888'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  padding-right: 28px;
+}
+
+/* ─── Cards ─────────────────────────────────────────────────────────────── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 16px;
+}
+
+/* ─── Tags / Badges ─────────────────────────────────────────────────────── */
+.tag {
+  display: inline-block;
+  padding: 2px 8px;
+  background: var(--surface2);
+  color: var(--text-muted);
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.tag-accent { background: color-mix(in srgb, var(--accent) 20%, transparent); color: var(--accent); }
+.tag-danger { background: color-mix(in srgb, var(--danger) 20%, transparent); color: var(--danger); }
+.tag-success { background: color-mix(in srgb, var(--success) 20%, transparent); color: var(--success); }
+
+/* ─── Form Groups ───────────────────────────────────────────────────────── */
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-label { font-size: 12px; color: var(--text-muted); font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; }
+.form-row { display: flex; gap: 12px; align-items: flex-end; }
+
+/* ─── Divider ────────────────────────────────────────────────────────────── */
+.divider { height: 1px; background: var(--border); margin: 12px 0; }
+
+/* ─── Error / Info banners ───────────────────────────────────────────────── */
+.banner { padding: 10px 14px; border-radius: 4px; font-size: 13px; border-left: 3px solid; }
+.banner-error { background: color-mix(in srgb, var(--danger) 12%, transparent); border-color: var(--danger); color: var(--text); }
+.banner-success { background: color-mix(in srgb, var(--success) 12%, transparent); border-color: var(--success); color: var(--text); }
+.banner-info { background: color-mix(in srgb, var(--accent) 12%, transparent); border-color: var(--accent); color: var(--text); }
+.banner-warning { background: color-mix(in srgb, #f0a500 12%, transparent); border-color: #f0a500; color: var(--text); }
+
+/* ─── Layout helpers ─────────────────────────────────────────────────────── */
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.flex-1 { flex: 1; }
+.items-center { align-items: center; }
+.gap-2 { gap: 8px; }
+.gap-3 { gap: 12px; }
+.gap-4 { gap: 16px; }
+
+/* ─── Spinner ────────────────────────────────────────────────────────────── */
+@keyframes spin { to { transform: rotate(360deg); } }
+.spinner {
+  width: 20px; height: 20px;
+  border: 2px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+/* ─── Empty state ────────────────────────────────────────────────────────── */
+.empty-state {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 12px; padding: 48px; color: var(--text-muted); text-align: center;
+}
+.empty-state h3 { font-size: 16px; color: var(--text); }
+.empty-state p { font-size: 13px; max-width: 300px; }
+
+/* ─── Overlay ────────────────────────────────────────────────────────────── */
+.overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.6);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 1000; backdrop-filter: blur(2px);
+}
+
+/* ─── Icon hover overlay ─────────────────────────────────────────────────── */
+div:hover .icon-hover-overlay { opacity: 1 !important; }
+
+/* ─── Alert messages ─────────────────────────────────────────────────────── */
+.alert-error {
+  padding: 10px 14px; background: rgba(220,60,60,0.15);
+  border: 1px solid rgba(220,60,60,0.4); border-radius: 6px;
+  font-size: 13px; color: #e88;
+}
+.alert-success {
+  padding: 10px 14px; background: rgba(46,204,113,0.15);
+  border: 1px solid rgba(46,204,113,0.4); border-radius: 6px;
+  font-size: 13px; color: #6ecf8e;
+}
+
+/* ─── Accent background ──────────────────────────────────────────────────── */
+:root { --accent-bg: rgba(74,158,255,0.15); --accent-rgb: 74,158,255; }
+
+/* ─── Instance icon hover overlay ───────────────────────────────────────── */
+.icon-hover-overlay { opacity: 0 !important; transition: opacity 0.15s; pointer-events: none; }
+*:hover > .icon-hover-overlay { opacity: 1 !important; }
